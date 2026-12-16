@@ -5,8 +5,6 @@ import java.time.Duration;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.swing.Action;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -71,7 +69,7 @@ public class Login_Page extends BaseClass {
         String naviaWindow = driver.getWindowHandle();
 
         // STEP 5: Wait for OTP email to arrive
-        Thread.sleep(20000);
+        Thread.sleep(25000);
 
         // STEP 6: Open YopMail in a new tab so the requested OTP stays bound
         // to the current Navia login page.
@@ -79,11 +77,11 @@ public class Login_Page extends BaseClass {
         driver.get(TestConfig.OTP_PROVIDER_URL);
 
         WebElement inbox = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//input[@placeholder='Enter your inbox here']")));
+                By.xpath("//input[@inputmode='email']")));
         inbox.clear();
         inbox.sendKeys(TestConfig.OTP_MAILBOX);
 
-        driver.findElement(By.xpath("//i[@class='material-icons-outlined f36']")).click();
+        driver.findElement(By.xpath("//button[@class='yp-primary']")).click();
         Thread.sleep(5000);
 
         // STEP 7: Switch to mail iframe and fetch OTP with retries
@@ -153,7 +151,7 @@ public class Login_Page extends BaseClass {
         // STEP 11: Wait for home page — increased to 90s for headless slow render
         // Added more fallback XPaths in case primary ones aren't present on web.navia.co.in
         try {
-            new WebDriverWait(driver, Duration.ofSeconds(20)).until(
+            new WebDriverWait(driver, Duration.ofSeconds(90)).until(
                 ExpectedConditions.or(
                     ExpectedConditions.visibilityOfElementLocated(
                         By.xpath("//label[text()='Dashboard']")),
@@ -225,7 +223,6 @@ public class Login_Page extends BaseClass {
 	@When("User Click Login Again")
 	public void user_click_login_again() throws InterruptedException {
 
-		driver.manage().window().maximize();
 	Thread.sleep(2000);
 		//clickOnElement(l.getLoginAfterOTP());
 //		setImplicitWait(24);
@@ -261,13 +258,43 @@ public class Login_Page extends BaseClass {
 	}
 
 
-	
+	driver.manage().window().maximize();
 	Thread.sleep(2000);
 	
+	try {
+		
+		driver.switchTo().alert().accept();
+
+		driver.findElement(By.xpath("//button[@data-dhx-id='close']")).click();
+	} catch (Exception e) {
+
+	}
+		
+	
+//	try {
+//		
+//		Actions s=new Actions(driver);
+//		WebElement element = driver.findElement(By.xpath("//div[@class='user-name']"));
+//		
+//		s.moveToElement(element).perform();
+//		Thread.sleep(1000);
+//		s.click(element).perform();
+//		Thread.sleep(1000);
+//		
+//		
+//		WebElement element1 = driver.findElement(By.xpath("//li[@class='Light']"));
+//		s.moveToElement(element1).perform();
+//		Thread.sleep(1000);
+//		s.click(element1).perform();
+//		Thread.sleep(1000);
+//		
+//	} catch (Exception e) {
+//		// TODO: handle exception
+//	}
+//	
 	
 	
 	
-	//driver.manage().window().maximize();
 	
 
 	}
